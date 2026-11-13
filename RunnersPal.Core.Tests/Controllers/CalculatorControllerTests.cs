@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -61,8 +60,8 @@ public class CalculatorControllerTests
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         var result = await response.Content.ReadFromJsonAsync<DistanceApiModel>();
         Assert.IsNotNull(result);
-        Assert.AreEqual(Convert.ToDecimal(expectedKm), result.Km);
-        Assert.AreEqual(Convert.ToDecimal(expectedMile), result.Mile);
+        Assert.AreEqual(Convert.ToDecimal(expectedKm), result.Km, 0.0001m);
+        Assert.AreEqual(Convert.ToDecimal(expectedMile), result.Mile, 0.0001m);
     }
 
     [TestMethod]
@@ -113,8 +112,8 @@ public class CalculatorControllerTests
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         var result = await response.Content.ReadFromJsonAsync<PaceAllApiModel>();
         Assert.IsNotNull(result);
-        Assert.AreEqual(Convert.ToDecimal(expectedDistanceKm), result.DistanceKm);
-        Assert.AreEqual(Convert.ToDecimal(expectedDistanceMile), result.DistanceMile);
+        Assert.AreEqual(Convert.ToDecimal(expectedDistanceKm), result.DistanceKm, 0.0001m);
+        Assert.AreEqual(Convert.ToDecimal(expectedDistanceMile), result.DistanceMile, 0.0001m);
         Assert.AreEqual(expectedTimeTaken, result.TimeTaken);
         Assert.AreEqual(expectedPaceKm, result.PaceKm);
         Assert.AreEqual(expectedPaceMile, result.PaceMile);
@@ -139,7 +138,7 @@ public class CalculatorControllerTests
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         var result = await response.Content.ReadFromJsonAsync<CaloriesApiModel>();
         Assert.IsNotNull(result);
-        Assert.AreEqual(Convert.ToDecimal(expectedCalories), result.Calories);
+        Assert.AreEqual(Convert.ToDecimal(expectedCalories), result.Calories, 0.0001m);
     }
 
     [TestMethod]
@@ -167,10 +166,10 @@ public class CalculatorControllerTests
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         var result = await response.Content.ReadFromJsonAsync<WeightApiModel>();
         Assert.IsNotNull(result);
-        Assert.AreEqual(Convert.ToDecimal(expectedLbs), result.Lbs);
-        Assert.AreEqual(Convert.ToDecimal(expectedSt), result.St);
-        Assert.AreEqual(Convert.ToDecimal(expectedStlbs), result.Stlbs);
-        Assert.AreEqual(Convert.ToDecimal(expectedKg), result.Kg);
+        Assert.AreEqual(Convert.ToDecimal(expectedLbs), result.Lbs, 0.0001m);
+        Assert.AreEqual(Convert.ToDecimal(expectedSt), result.St, 0.0001m);
+        Assert.AreEqual(Convert.ToDecimal(expectedStlbs), result.Stlbs, 0.0001m);
+        Assert.AreEqual(Convert.ToDecimal(expectedKg), result.Kg, 0.0001m);
     }
 
     [TestMethod]

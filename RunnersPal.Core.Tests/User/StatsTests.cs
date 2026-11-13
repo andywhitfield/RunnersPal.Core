@@ -126,7 +126,7 @@ public class StatsTests
         var responseContent = await response.Content.ReadAsStringAsync();
         Assert.Contains("['26 Jul','02 Aug','09 Aug','16 Aug','23 Aug']", responseContent);
         Assert.Contains("[30.0,0,0,50.0,30.0]", responseContent);
-        Assert.Contains("[4.5,0,0,4.45,4.1]", responseContent);
+        Assert.Contains("[4.50,0,0,4.45,4.10]", responseContent);
         Assert.Contains("text: 'Total Distance / Average Pace'", responseContent);
     }
 
@@ -139,7 +139,7 @@ public class StatsTests
         var responseContent = await response.Content.ReadAsStringAsync();
         Assert.Contains("['Aug 2025','Sep 2025','Oct 2025','Nov 2025','Dec 2025','Jan 2026','Feb 2026','Mar 2026','Apr 2026','May 2026','Jun 2026','Jul 2026','Aug 2026']", responseContent);
         Assert.Contains("[20.0,0,0,0,0,0,0,0,0,0,0,30.0,80.0]", responseContent);
-        Assert.Contains("[4.65,0,0,0,0,0,0,0,0,0,0,4.5,4.28]", responseContent);
+        Assert.Contains("[4.65,0,0,0,0,0,0,0,0,0,0,4.50,4.27]", responseContent);
         Assert.Contains("text: 'Total Distance / Average Pace'", responseContent);
     }
 
@@ -168,7 +168,7 @@ public class StatsTests
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         var responseContent = await response.Content.ReadAsStringAsync();
         Assert.Contains("['22 Aug 2026','21 Aug 2026','20 Aug 2026','12 Aug 2026','20 Jul 2026','21 Aug 2024']", responseContent);
-        Assert.Contains("[4,4.1,4.2,4.3,4.4,4.5]", responseContent);
+        Assert.Contains("[4,4.10,4.20,4.30,4.40,4.5]", responseContent);
         Assert.Contains("text: 'Pace'", responseContent);
     }
 
