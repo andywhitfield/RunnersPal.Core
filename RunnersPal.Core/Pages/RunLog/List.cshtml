@@ -14,7 +14,8 @@
 <p>
     <a href="/user?routeid=@Model.RouteId" title="View your stats for this route">Stats</a> |
     <a href="/runlog/activity">Log a new run</a> |
-    <a href="/runlog?date=@Model.Date" title="Switch back to the calendar view">Calendar view</a>
+    <a href="/runlog?date=@Model.Date" title="Switch back to the calendar view">Calendar view</a> |
+    <a href="/runlog/search" title="Search for activities">&#128269;</a>
 </p>
 @if (!Model.Activities.Any()) {
 <p>No run entries logged yet. <a href="/runlog/activity">Log a new run</a> today.</p>

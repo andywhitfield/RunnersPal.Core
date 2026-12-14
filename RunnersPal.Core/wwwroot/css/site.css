@@ -57,6 +57,10 @@ button {
     margin-bottom: 2px;
 }
 
+input[type="search"] {
+    width: 230px;
+}
+
 nav.navbar-header {
     min-width: 260px;
     -webkit-flex: 0;
@@ -213,7 +217,8 @@ div.rp-map-distance>span {
     padding-left: 12px;
 }
 
-div.rp-map-distance, div.rp-map-distance>span {
+div.rp-map-distance,
+div.rp-map-distance>span {
     font-size: small;
 }
 

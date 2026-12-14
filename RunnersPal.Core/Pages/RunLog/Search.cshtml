@@ -1,0 +1,61 @@
+﻿@page
+@model RunLog.SearchModel
+
+<aside>
+    <vc:user-nav />
+</aside>
+
+<article>
+<form method="get" action="/runlog/search">
+<input type="search" name="q" value="@Model.Q" placeholder="Search for activities..." autofocus />
+<input type="submit" value="Search" />
+</form>
+
+@if (Model.ShowResults) {
+@if (!Model.Activities.Any()) {
+<p>No run entries found.</p>
+} else {
+@if (Model.Pagination.PageCount > 1) {
+<p>
+<div class="pagination">
+    @if (Model.Pagination.PageNumber > 1) {
+    <a title="Go to previous page of activities" href="/runlog/search?pageNumber=@(Model.Pagination.PageNumber - 1)&q=@Model.Q">&laquo;</a>
+    }
+    @foreach (var pg in Model.Pagination.Pages) {
+    @if (pg.IsSelected) {
+    <a class="pagination-active">@pg.PageNumber</a>
+    } else {
+    <a title="Go to page @pg.PageNumber" href="/runlog/search?pageNumber=@pg.PageNumber&q=@Model.Q">@pg.PageNumber</a>
+    }
+    @if (pg.IsNextPageSkipped) {
+    <a class="skip">&bull;&bull;</a>
+    }
+    }
+    @if (Model.Pagination.PageNumber < Model.Pagination.PageCount) {
+    <a title="Go to the next page of activities" href="/runlog/search?pageNumber=@(Model.Pagination.PageNumber + 1)&q=@Model.Q">&raquo;</a>
+    }
+</div>
+</p>
+}
+<ul class="rp-list">
+    <li class="rp-list">
+        <ul class="rp-list-item">
+            @foreach (var activity in Model.Activities) {
+            <li class="rp-list-item">
+                <div></div>
+                <div class="rp-list-item-entry">
+                    <div>
+                        <a href="/runlog/activity?activityid=@activity.Id">@activity.Date.ToString("dd MMM yyyy")</a>
+                    </div>
+                    <div>@await Model.RunLogTitleAsync(activity)</div>
+                    <div>@await Model.RunLogPaceAsync(activity)</div>
+                </div>
+                <div>@activity.Comment</div>
+            </li>
+            }
+        </ul>
+    </li>
+</ul>
+}
+}
+</article>
