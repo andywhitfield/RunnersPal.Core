@@ -7,8 +7,18 @@
 
 <article>
 <form method="get" action="/runlog/search">
+<div>
 <input type="search" name="q" value="@Model.Q" placeholder="Search for activities..." autofocus />
 <input type="submit" value="Search" />
+</div>
+<div>
+<input type="number" step="any" name="d1" value="@Model.D1" placeholder="From distance" class="rp-search-distance" />
+<input type="number" step="any" name="d2" value="@Model.D2" placeholder="To distance" class="rp-search-distance" /> (@Model.UserDistanceUnits) <!-- TODO: user units -->
+</div>
+<div>
+<input type="text" name="t1" value="@Model.T1" placeholder="From time taken" class="rp-search-distance" />
+<input type="text" name="t2" value="@Model.T2" placeholder="To time taken" class="rp-search-distance" /> (hh:mm:ss)
+</div>
 </form>
 
 @if (Model.ShowResults) {
@@ -19,20 +29,20 @@
 <p>
 <div class="pagination">
     @if (Model.Pagination.PageNumber > 1) {
-    <a title="Go to previous page of activities" href="/runlog/search?pageNumber=@(Model.Pagination.PageNumber - 1)&q=@Model.Q">&laquo;</a>
+    <a title="Go to previous page of activities" href="/runlog/search?pageNumber=@(Model.Pagination.PageNumber - 1)&q=@Model.Q&d1=@Model.D1&d2=@Model.D2&t1=@Model.T1&t2=@Model.T2">&laquo;</a>
     }
     @foreach (var pg in Model.Pagination.Pages) {
     @if (pg.IsSelected) {
     <a class="pagination-active">@pg.PageNumber</a>
     } else {
-    <a title="Go to page @pg.PageNumber" href="/runlog/search?pageNumber=@pg.PageNumber&q=@Model.Q">@pg.PageNumber</a>
+    <a title="Go to page @pg.PageNumber" href="/runlog/search?pageNumber=@pg.PageNumber&q=@Model.Q&d1=@Model.D1&d2=@Model.D2&t1=@Model.T1&t2=@Model.T2">@pg.PageNumber</a>
     }
     @if (pg.IsNextPageSkipped) {
     <a class="skip">&bull;&bull;</a>
     }
     }
     @if (Model.Pagination.PageNumber < Model.Pagination.PageCount) {
-    <a title="Go to the next page of activities" href="/runlog/search?pageNumber=@(Model.Pagination.PageNumber + 1)&q=@Model.Q">&raquo;</a>
+    <a title="Go to the next page of activities" href="/runlog/search?pageNumber=@(Model.Pagination.PageNumber + 1)&q=@Model.Q&d1=@Model.D1&d2=@Model.D2&t1=@Model.T1&t2=@Model.T2">&raquo;</a>
     }
 </div>
 </p>
