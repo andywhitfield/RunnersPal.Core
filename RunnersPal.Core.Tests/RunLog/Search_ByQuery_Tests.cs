@@ -7,7 +7,7 @@ using RunnersPal.Core.Repository;
 namespace RunnersPal.Core.Tests.RunLog;
 
 [TestClass]
-public class Search_Tests
+public class Search_ByQuery_Tests
 {
     private readonly WebApplicationFactoryTest _webApplicationFactory = new();
 
