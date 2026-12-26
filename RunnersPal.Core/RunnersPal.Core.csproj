@@ -9,7 +9,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.*" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.*" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.26.*" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RunnersPal.Elevation\RunnersPal.Elevation.csproj" />
